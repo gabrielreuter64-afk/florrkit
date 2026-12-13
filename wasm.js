@@ -15,8 +15,7 @@ async function main() {
 
 	const url = `https://static.florr.io/${version}/client.wasm`;
 	const wasm = await (await fetch(url)).arrayBuffer();
-	fs.writeFileSync(`bin/client.wasm`, new DataView(wasm));
-
+    fs.writeFileSync(`bin/client.wasm`, Buffer.from(wasm));
 	console.log('creating wat...');
 
 	execSync(`wasm2wat bin/client.wasm -o bin/client.wat --generate-names`);
